@@ -56,8 +56,11 @@ wasm:bytecode:call:alt /
 ```
 Whamm should be looking up the `target_fn_type`. (look up `5` in the `call 5` in `app.wasm`)
 
+### Code Injection API
+```
+before() -> marks current as InstrumentBefore and initialises empty vector
+instr() -> adds instruction to the vector
+```
 
 
-
-
-Maybe check out BrewWasm
+Maybe check out BreWasm
