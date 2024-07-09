@@ -1,8 +1,8 @@
 To play with init_generator:
-add_global
-add_function (add type)
+- add_global
+- add_function (add type)
 For instr_generator, orca wants:
-a way to attach injected code with the InstrumentatType Enum (like a `Vec<Body>` field)
+- a way to attach injected code with the InstrumentatType Enum (like a `Vec<Body>` field)
 Think more about constant folding, what we need to provide for fold_expr (seems like what the original func_info is for). What orca basically needs is to look up `0` for a `call 0` (target_fn_type target_imp_name )
 You want something like
 ```rust
@@ -22,8 +22,42 @@ Discussion on alt
 
 ## API design
 
+### Global/Local
+
 For `LocalId` `GlobalId` (`global.id()`?) (see `VarAddr` in `whamm/src/verifier/types.rs`), we are currently not relating indices and the id (we are doing this implicitly). We want to abstract away as its own struct. 
 
-We want a more granular visitor, `visit_fn` and `visit_insturction`, each should support a symbol
+```
+Globals -> Vec<Global> 
+Global -> GlobalType, InitExpr, Index
+```
 
-Maybe check out
+### Visitor
+
+We want a more granular visitor, `visit_fn` and `visit_insturction`, each should support a `ComponentIndex`, `ModuleIndex`, `FunctionIndex`, `InstrIndex`, abstract away `next()` 
+```
+Component -> Number of Modules
+Module -> Number of Functions
+Function -> Number of Instructions
+```
+We want to abstract away enumerate to our own counters
+
+- What do we return on `next()`?
+The info we need to know is basically 1. location, 2. Current Instruction
+
+Consider:
+```DTrace
+wasm:bytecode:call:alt /
+    target_fn_type == "import" &&
+    target_imp_module == "ic0" &&
+    target_imp_name == "call_perform"
+/ {
+    new_target_fn_name = "instr_inject_synchronous_fault";
+}
+```
+Whamm should be looking up the `target_fn_type`. (look up `5` in the `call 5` in `app.wasm`)
+
+
+
+
+
+Maybe check out BrewWasm
