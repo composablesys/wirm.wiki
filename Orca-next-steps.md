@@ -62,5 +62,15 @@ before() -> marks current as InstrumentBefore and initialises empty vector
 instr() -> adds instruction to the vector
 ```
 
+```rust
+pub fn before() {
+    curr_loc.1 = InstrumentBefore(vec![])
+}
+pub fn i32(val: i32) {
+    curr_loc.1.0.push(i32(val))
+}
+```
+
+For blocks, `.block().stmt1().stmt2().end()` may work better? Consider nested blocks, `.block().block()....end().end()`, compared to `.block(.block())` this doesnt make sense
 
 Maybe check out BreWasm
