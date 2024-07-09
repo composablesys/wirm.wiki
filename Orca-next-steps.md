@@ -1,5 +1,3 @@
-# Orca Next Steps
-
 To play with init_generator:
 add_global
 add_function (add type)
@@ -21,3 +19,5 @@ Discussion on alt
 `curr_instr.save_args() -> [(LocalId, ValType)]`
 `curr_instr.inject_alt().if().instr().else().restore_args()`
 `restore_args([(LocalId, ValType)])`
+
+## API design
